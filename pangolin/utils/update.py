@@ -69,7 +69,7 @@ def pip_install_dep(dependency, release, datadir=None):
     Use pip install to install a cov-lineages repository with the specificed release
     """
     url = f"git+https://github.com/cov-lineages/{dependency}.git@{release}"
-    pip_command = [sys.executable, '-m', 'pip', 'install', '--upgrade']
+    pip_command = [sys.executable, '-m', 'pip', 'install', '--upgrade', '--no-build-isolation']
     if datadir is not None:
         pip_command.extend(['--target', datadir])
     pip_command.append(url)
